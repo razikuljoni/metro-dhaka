@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #0a0d0f;
+  --color-surface: #12181c;
+  --color-panel: #171e24;
+  --color-paper: #f2f0ea;
+  --color-ink: #0a0d0f;
+  --color-ink-light: #ededE8;
+  --color-muted: #8a949c;
+  --color-signal: #00c2a8;
+  --color-line: #006747;
+  --color-line-bright: #00b578;
+  --color-amber: #ffb020;
+  --color-danger: #e5484d;
+  --color-border: #232c33;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --font-bangla: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+
+  --radius-diagram: 2px;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink-light);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-ground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Fine blueprint grid, restrained. */
+.blueprint-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-signal) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-signal) 7%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Film grain, restrained — a fixed SVG-noise overlay. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
